@@ -1,4 +1,4 @@
-# Taller de Interfaces
+# Taller de Diseño Interfaces
  
 Portafolio colectivo que reúne los portafolios y proyectos destacados de los alumnos del curso.
  
@@ -8,7 +8,7 @@ El taller se dividió en tres unidades:
  
 1. **Interfaces sonoras**
 2. **Interfaces físicas**
-3. **Interfaces gráficas**, con proyectos de interfaces naturales (NUI) y realidad virtual (RV)
+3. **Interfaces gráficas**
  
 ## Qué incluye el sitio
  
