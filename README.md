@@ -1,4 +1,4 @@
-# Taller de Diseño de Interfaces
+# Taller de Interfaces
  
 Portafolio colectivo que reúne los portafolios y proyectos destacados de los alumnos del curso.
  
