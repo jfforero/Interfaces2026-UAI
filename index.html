@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de Diseño de Interfaces: portafolio del curso</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f4;--card:#fff;--ink:#171a2b;--soft:#555b73;--line:#cfd3df;--u0:#171a2b;--u1:#b8206e;--u2:#a84b00;--u3:#2347d9}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121422;--card:#1c1f31;--ink:#eef0f8;--soft:#aab0c8;--line:#343950;--u0:#eef0f8;--u1:#ff79b8;--u2:#ffa257;--u3:#8ca5ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{padding:56px 0 28px}
+h1{font-size:clamp(2.4rem,7vw,5rem);line-height:.98;margin:0 0 16px;max-width:12ch;letter-spacing:-.03em}
+header p{color:var(--soft);margin:0;max-width:55ch}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line);padding:12px 0}
+nav .wrap{display:flex;gap:8px;flex-wrap:wrap}
+button,input,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 15px}
+button,.btn{cursor:pointer;text-decoration:none}
+nav button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--bg)}
+input{flex:1;min-width:180px}
+:focus-visible{outline:3px solid var(--u3);outline-offset:2px}
+h2{font-size:1.7rem;margin:44px 0 16px;color:var(--c)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border-top:6px solid var(--c);border-radius:4px 4px 14px 14px;padding:18px;color:inherit;text-decoration:none;min-height:140px}
+.card:hover{outline:2px solid var(--c)}
+.card strong{font-size:1.25rem;line-height:1.2}
+.card span{color:var(--soft);font-size:.92rem}
+.card em{margin-top:auto;font-style:normal;font-size:.85rem;color:var(--c);font-weight:700}
+.vacio{margin:40px 0;color:var(--soft)}
+footer{margin-top:60px;padding:24px 0 40px;color:var(--soft);border-top:1px solid var(--line)}
+dialog{width:96vw;height:92vh;max-width:none;max-height:none;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0b0d18cc}
+.barra{display:flex;gap:10px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.barra b{flex:1}
+iframe{flex:1;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Taller de Diseño de Interfaces</h1>
+  <p>Portafolios y proyectos del curso: interfaces sonoras, físicas y gráficas.</p>
+</header>
+<nav aria-label="Filtros"><div class="wrap" id="filtros">
+  <input id="buscar" type="search" placeholder="Buscar alumno o proyecto" aria-label="Buscar alumno o proyecto">
+</div></nav>
+<main class="wrap" id="contenido"></main>
+<footer><div class="wrap">Cada proyecto pertenece a sus autores. Si una página no carga en el visor, ábrela en una pestaña nueva.</div></footer>
+<dialog id="visor" aria-labelledby="titulo">
+  <div class="barra">
+    <b id="titulo"></b>
+    <a class="btn" id="externo" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+    <button id="cerrar">Cerrar</button>
+  </div>
+  <iframe id="marco" title="Vista del proyecto" allow="camera; microphone; autoplay; fullscreen; xr-spatial-tracking; accelerometer; gyroscope; serial; midi"></iframe>
+</dialog>
+<script>
+// [nombre, enlace, lugar entre los destacados: 1 es el primero]
+const alumnos = [
+ ["José Flaño","https://bigkokoz.github.io/"],
+ ["Zainah Corvalán","https://zainaahui.github.io/mi-portafolio/"],
+ ["Florencia Bichon","https://florenciapb.github.io/portafolio/"],
+ ["Joao Barbé","https://joandbe.github.io/Portfolio-web/"],
+ ["Juan Domingo Pastorino","https://juandomingoo.github.io/"],
+ ["Pedro Claro","https://pclarow.github.io/Portafolio-Pedro-Claro/"],
+ ["Martín Donoso","https://martindonoso2005-cell.github.io/Portafolio/"],
+ ["Agustina Espinoza","https://aguespinozaa.github.io/portafolio-final-oficial/"],
+ ["Ambrosio Valdés","https://ambrosiovaldesbw.github.io/Miportafolio/",3],
+ ["Antonia Caroca","https://2605-ac.github.io/Portafolio/"],
+ ["Luis-Felipe Benítez","https://portafolio.insta3d.cl/#universidad",1],
+ ["Isidora Espinoza","https://isi-espinoza.github.io/TallerDeInterfaces/"],
+ ["Antonia Aracena","https://antoaracena.github.io/portafolio-actualizado/"],
+ ["Trinidad Jano","https://trinijano2006-svg.github.io/portafolio-final-trinidad/"],
+ ["Felipe Puentes","https://pipepuentes05.github.io/BITACORA-PARTE-ACTUALIZADA/"],
+ ["Issmat Cid","https://issmatcidc-boop.github.io/UAI/",2],
+ ["Vicente Bontes","https://v1ch0bntz.github.io/Portafolio/"]
+];
+// [unidad, título, autores, tipo, enlace]
+const trabajos = [
+ [1,"Sonificador de imágenes","Vicente Bontes","","https://v1ch0bntz.github.io/Sonificacion/"],
+ [1,"Sonógrafo","Juan Domingo Pastorino","","https://juandomingoo.github.io/proyectosonificacion/"],
+ [1,"Aves de Chile","José Flaño, Zainah Corvalán, Luis-Felipe Benítez","Grupal","https://bigkokoz.github.io/Aves-de-Chile/"],
+ [2,"Controla Flow","José Flaño","Individual","https://bigkokoz.github.io/controla-flow/"],
+ [2,"Pulsar, modelo CTRL-04L","Luis-Felipe Benítez","Individual","https://portafolio.insta3d.cl/pulsar/"],
+ [2,"Mini Arcade","Issmat Cid","Individual","https://issmatcidc-boop.github.io/UAI/entrega11/"],
+ [2,"Lámpara reactiva al sonido","José Flaño, Pedro Claro, Juan Domingo Pastorino","Grupal","https://bigkokoz.github.io/lampara/"],
+ [2,"Robot Face","Luis-Felipe Benítez, Ambrosio Valdés, Martín Donoso","Grupal","https://portafolio.insta3d.cl/robotface/"],
+ [3,"Chile Resiste","Ambrosio Valdés","NUI","https://ambrosiovaldesbw.github.io/Modulo-03-AFrame/"],
+ [3,"Crónicas del santuario","Juan Domingo Pastorino","NUI","https://juandomingoo.github.io/unidad-3-ejercicios/modulo-01-mediapipe/"],
+ [3,"Dibujo Sonoro","Luis-Felipe Benítez","NUI","https://portafolio.insta3d.cl/mediapipe-sonoro/app/dibujo.html"],
+ [3,"Fosa de Atacama","Issmat Cid","NUI","https://issmatcidc-boop.github.io/UAI/entrega10/"],
+ [3,"Fosa de Atacama","Luis-Felipe Benítez","Realidad virtual","https://portafolio.insta3d.cl/fosa-atacama/"],
+ [3,"Cronos","Issmat Cid","Realidad virtual","https://issmatcidc-boop.github.io/UAI/entrega9/"]
+];
+const cuenta = nombre => trabajos.filter(t => t[2].includes(nombre)).length;
+// Primero los portafolios destacados; después, quienes tienen más trabajos destacados
+alumnos.sort((a,b) => (a[2]||99) - (b[2]||99) || cuenta(b[0]) - cuenta(a[0]));
+const unidades = {1:"Interfaces sonoras",2:"Interfaces físicas",3:"Interfaces gráficas"};
+const vistas = [["todo","Todo",0],["portafolios","Portafolios",0],["destacados","Mejores portafolios",0],["unidad-1","Mejores unidad 1",1],["unidad-2","Mejores unidad 2",2],["unidad-3","Mejores unidad 3",3]];
+const $ = id => document.getElementById(id);
+const limpio = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+let vista = "todo";
+
+function tarjeta(titulo, detalle, pie, url, u){
+  return `<a class="card" style="--c:var(--u${u})" href="${url}" target="_blank" rel="noopener" data-t="${titulo}"><strong>${titulo}</strong><span>${detalle}</span><em>${pie}</em></a>`;
+}
+function seccion(titulo, tarjetas, u){
+  return tarjetas.length ? `<section style="--c:var(--u${u})"><h2>${titulo}</h2><div class="grid">${tarjetas.join("")}</div></section>` : "";
+}
+function pintar(){
+  const q = limpio($("buscar").value.trim());
+  const coincide = texto => limpio(texto).includes(q);
+  let html = "";
+  for (const u of [1,2,3]) {
+    if (vista !== "todo" && vista !== "unidad-"+u) continue;
+    html += seccion(`Unidad ${u}: ${unidades[u]}`, trabajos.filter(t => t[0]===u && coincide(t[1]+" "+t[2]))
+      .map(t => tarjeta(t[1], t[2], t[3] || "Ver proyecto", t[4], u)), u);
+  }
+  if (["todo","portafolios","destacados"].includes(vista)) {
+    const lista = alumnos.filter(a => (vista!=="destacados" || a[2]) && coincide(a[0]));
+    html += seccion(vista==="destacados" ? "Mejores portafolios" : "Portafolios", lista.map(a => {
+      const n = cuenta(a[0]);
+      return tarjeta(a[0], n ? `${n} ${n>1?"trabajos destacados":"trabajo destacado"}` : "Portafolio del curso", a[2] ? "★ Portafolio destacado" : "Ver portafolio", a[1], 0);
+    }), 0);
+  }
+  $("contenido").innerHTML = html || '<p class="vacio">No hay resultados. Prueba otro nombre o elige el filtro “Todo”.</p>';
+}
+function elegir(id){
+  vista = vistas.some(v => v[0]===id) ? id : "todo";
+  document.querySelectorAll("#filtros button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v===vista));
+  pintar();
+}
+vistas.forEach(([id,nombre,u]) => {
+  const b = document.createElement("button");
+  b.textContent = nombre; b.dataset.v = id; b.style.setProperty("--c",`var(--u${u})`);
+  b.onclick = () => { history.replaceState(null,"","#"+id); elegir(id); };
+  $("filtros").insertBefore(b, $("buscar"));
+});
+$("buscar").oninput = pintar;
+$("contenido").onclick = e => {
+  const a = e.target.closest(".card");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  $("titulo").textContent = a.dataset.t;
+  $("externo").href = $("marco").src = a.href;
+  $("visor").showModal();
+};
+$("cerrar").onclick = () => $("visor").close();
+$("visor").onclose = () => $("marco").src = "about:blank";
+addEventListener("hashchange", () => elegir(location.hash.slice(1)));
+elegir(location.hash.slice(1));
+</script>
+</body>
+</html>
